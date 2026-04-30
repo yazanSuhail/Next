@@ -1,0 +1,116 @@
+export default {
+  header: {
+    next: "NEXT",
+    about: "Sobre",
+    aboutA11y: "Sobre o Next",
+    settingsA11y: "Configurações",
+  },
+  main: {
+    empty: "Qual é o próximo passo?",
+    placeholder: "Faça",
+    urgentToggle: "Urgente",
+    urgentBadge: "URGENTE",
+    done: "FEITO",
+    snooze: "5 min",
+    add: "ADICIONAR",
+    addTrigger: "+ Nova tarefa",
+    reminderSection: "Lembrete repetido",
+    reminderOff: "Desligado",
+    reminder10s: "10 s",
+    reminder10m: "10 min",
+    reminder10h: "10 h",
+    reminderCustom: "Personalizado",
+    reminderAmountPlaceholder: "Valor",
+    reminderMinutes: "Minutos",
+    reminderHours: "Horas",
+    reminderIosRepeatNote:
+      "No iPhone e iPad, alertas repetidos precisam ser de pelo menos 60 segundos (intervalos menores usam 60 s).",
+    bootTitle: "NEXT",
+    bootSubtitle: "Preparando tudo",
+  },
+  history: {
+    hide: "Ocultar",
+    show: "Mostrar",
+    suffix: "histórico",
+  },
+  settings: {
+    title: "Configurações",
+    motivationImages: "Imagens de motivação",
+    motivationPhrasesToggle: "Frases de motivação",
+    doneSound: "Som ao concluir",
+    doneSoundTone: "Tom do som",
+    pictureSource: "Origem das fotos",
+    appDefaults: "Padrões do app",
+    myPhotos: "Minhas fotos",
+    addPhotos: "Adicionar fotos",
+    photoHintIos:
+      "Se o seletor aparecer vazio, abra Ajustes → Next → Fotos e escolha Todas as fotos (não só Fotos selecionadas).",
+    photoHintEmpty:
+      "Nenhuma foto ainda. Os padrões do app aparecem até você adicionar algumas.",
+    photoHintWeb:
+      "Escolher suas próprias fotos funciona nos apps para iOS e Android.",
+    phrasesSection: "Frases de motivação",
+    theirName: "Nome dela/dele",
+    namePlaceholder: "ex.: Jordan",
+    phrasesOptional: "Frases (opcional)",
+    phrasesHint:
+      "Uma linha por frase. Use {{token}} onde o nome deve aparecer. Deixe vazio para as frases embutidas.",
+    useBuiltinPhrases: "Usar frases embutidas",
+    editStartingList: "Editar lista inicial",
+    done: "Concluir",
+    language: "Idioma",
+    languageEnglish: "English",
+    languagePortugueseBrazil: "Português (Brasil)",
+    darkMode: "Modo escuro",
+  },
+  doneSoundUi: {
+    myFile: "Meu arquivo",
+    replaceAudio: "Trocar arquivo de áudio",
+    previewTone: "Ouvir tom",
+    presets: {
+      classic: "Padrão",
+      woo: "Uhuu",
+    },
+  },
+  about: {
+    title: "Sobre o Next",
+    sectionAdhd: "Pensado para quem tem TDAH",
+    lead: "O Next é um app de lembretes focado numa ideia: você decide só o próximo passo—não todas as obrigações de uma vez. Uma tarefa na frente para começar sem precisar encarar a lista inteira.",
+    p1: "Telas lotadas e filas infinitas aumentam a carga mental. O Next reduz a interface ao mínimo: o que importa agora. Captura rápida segura ideias antes que sumam; o marcador urgente é opcional para quando a adrenalina ajuda em vez de culpa. O adiamento curto é uma pausa sem culpa em vez de fingir que vai lembrar depois.",
+    p2: "Imagens, frases e um som opcional ao concluir oferecem feedback gentil—micro recompensas sem transformar progresso em relatório de desempenho.",
+    p3: "O widget repete o mesmo foco numa tarefa só para sua intenção continuar visível mesmo quando você pega o celular no piloto automático.",
+    disclaimer:
+      "O Next não diagnostica nem trata TDAH. É um apoio prático; combine com estratégias e cuidado de profissionais de saúde ou coaches quando precisar.",
+    done: "Concluir",
+    closeA11y: "Fechar sobre",
+  },
+  alerts: {
+    importSoundTitle: "Importação falhou",
+    importSoundFallback: "Não foi possível importar esse arquivo de áudio.",
+    previewSoundTitle: "Não foi possível reproduzir",
+    previewSoundMessage: "Tente de novo depois que o som terminar de carregar.",
+    photosTitle: "Fotos",
+    photosPermission:
+      "Permita o acesso às fotos nas configurações do sistema para adicionar imagens.",
+    photosUnavailable: "Importação de fotos não está disponível nesta versão.",
+    photosFailed: "Não foi possível adicionar essas fotos.",
+    reminderCustomInvalidTitle: "Confira o valor",
+    reminderCustomInvalidMsg:
+      "Digite um número inteiro positivo para o intervalo personalizado.",
+  },
+  notifications: {
+    reminderSubtitlePending: "Ainda não feito",
+    reminderBodyIndependent:
+      "Lembrete só desta tarefa — na fila do Next pode aparecer outra antes.",
+    reminderUntitledTask: "Tarefa sem título",
+  },
+  motivation: {
+    defaultName: "Amigo",
+  },
+  widget: {
+    next: "NEXT",
+    emptyPrompt: "Qual é o próximo passo?",
+    urgent: "URGENTE",
+    done: "FEITO",
+  },
+};

@@ -4,7 +4,6 @@ import { log } from "./logger";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
     shouldPlaySound: true,
     shouldSetBadge: false,
     shouldShowBanner: true,
@@ -13,13 +12,14 @@ Notifications.setNotificationHandler({
 });
 
 export async function setupNotifications(): Promise<void> {
-  if (Platform.OS !== "android") return;
-  log('Creating notification channel "reminders"');
-  await Notifications.setNotificationChannelAsync("reminders", {
-    name: "Reminders",
-    importance: Notifications.AndroidImportance.HIGH,
-    enableVibrate: true,
-  });
+  if (Platform.OS === "android") {
+    log('Creating notification channel "reminders"');
+    await Notifications.setNotificationChannelAsync("reminders", {
+      name: "Reminders",
+      importance: Notifications.AndroidImportance.HIGH,
+      enableVibrate: true,
+    });
+  }
 }
 
 export async function requestNotificationPermission(): Promise<boolean> {

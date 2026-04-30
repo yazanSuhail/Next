@@ -7,6 +7,12 @@ import {
   snoozeTask,
 } from "../src/services/tasks";
 
+jest.mock("../src/services/taskReminders", () => ({
+  scheduleTaskReminder: jest.fn(() => Promise.resolve()),
+  cancelTaskReminder: jest.fn(() => Promise.resolve()),
+  resyncAllTaskReminders: jest.fn(() => Promise.resolve()),
+}));
+
 beforeEach(async () => {
   (AsyncStorage.getItem as jest.Mock).mockResolvedValue("[]");
   (AsyncStorage.setItem as jest.Mock).mockClear();

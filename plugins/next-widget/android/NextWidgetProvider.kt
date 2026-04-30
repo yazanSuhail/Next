@@ -42,16 +42,30 @@ class NextWidgetProvider : AppWidgetProvider() {
             val isUrgent = prefs.getBoolean(WidgetBridgeModule.KEY_URGENT, false)
             val emoji = prefs.getString(WidgetBridgeModule.KEY_EMOJI, "") ?: ""
             val taskId = prefs.getString(WidgetBridgeModule.KEY_TASK_ID, "") ?: ""
+            val nextLabel =
+                prefs.getString(WidgetBridgeModule.KEY_WIDGET_NEXT, null)?.takeIf { it.isNotEmpty() }
+                    ?: "NEXT"
+            val emptyPrompt =
+                prefs.getString(WidgetBridgeModule.KEY_WIDGET_EMPTY, null)?.takeIf { it.isNotEmpty() }
+                    ?: "What is the next action?"
+            val urgentLabel =
+                prefs.getString(WidgetBridgeModule.KEY_WIDGET_URGENT, null)?.takeIf { it.isNotEmpty() }
+                    ?: "URGENT"
+            val doneLabel =
+                prefs.getString(WidgetBridgeModule.KEY_WIDGET_DONE, null)?.takeIf { it.isNotEmpty() }
+                    ?: "DONE"
             val displayText = when {
                 task.isNotEmpty() -> task
                 phrase.isNotEmpty() -> phrase
-                else -> "What is the next action?"
+                else -> emptyPrompt
             }
 
             val views = RemoteViews(context.packageName, R.layout.widget_layout)
-            views.setTextViewText(R.id.widget_label, "NEXT")
+            views.setTextViewText(R.id.widget_label, nextLabel)
             views.setTextViewText(R.id.widget_emoji, emoji)
             views.setTextViewText(R.id.widget_task, displayText)
+            views.setTextViewText(R.id.widget_urgent, urgentLabel)
+            views.setTextViewText(R.id.widget_done, doneLabel)
             views.setViewVisibility(R.id.widget_urgent, if (isUrgent) android.view.View.VISIBLE else android.view.View.GONE)
 
             val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)

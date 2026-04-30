@@ -15,6 +15,16 @@ module.exports = {
       supportsTablet: true,
       bundleIdentifier: "com.anonymous.remindme",
       appleTeamId: "2JZ57K5CZY",
+      disableNotifications: true,
+      infoPlist: {
+        NSLocalNetworkUsageDescription:
+          "Next uses your Wi‑Fi network to load JavaScript from your Mac while testing debug builds.",
+        NSBonjourServices: ["_http._tcp"],
+        NSPhotoLibraryUsageDescription:
+          "Next needs access to your photo library so you can choose motivation images.",
+        NSCameraUsageDescription:
+          "Next uses the camera only if you take a new photo when adding motivation images.",
+      },
     },
     android: {
       adaptiveIcon: {
@@ -28,6 +38,8 @@ module.exports = {
       permissions: [
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.POST_NOTIFICATIONS",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_EXTERNAL_STORAGE",
       ],
     },
     web: {
@@ -35,7 +47,15 @@ module.exports = {
     },
     plugins: [
       "./plugins/next-widget",
-      "expo-background-task",
+      [
+        "expo-image-picker",
+        {
+          photosPermission:
+            "Next needs access to your photo library so you can choose motivation images.",
+          cameraPermission:
+            "Next uses the camera only if you take a new photo when adding motivation images.",
+        },
+      ],
       [
         "expo-audio",
         {

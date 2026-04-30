@@ -1,8 +1,15 @@
 import { registerRootComponent } from "expo";
+import * as SplashScreen from "expo-splash-screen";
+import { createElement } from "react";
 
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
+import "./src/i18n/i18n";
 import App from "./App";
-import { unregisterLocationReminderTask } from "./src/services/locationReminder";
-unregisterLocationReminderTask();
-// It also ensures that whether you load the app in Expo Go or in a native build,
-// the environment is set up appropriately
-registerRootComponent(App);
+import { ThemeProvider } from "./src/theme/ThemeContext";
+
+function Root() {
+  return createElement(ThemeProvider, null, createElement(App, null));
+}
+
+registerRootComponent(Root);

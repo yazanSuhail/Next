@@ -8,6 +8,7 @@ export interface Task {
   createdAt: number;
   completedAt: number | null;
   urgent?: boolean;
+  reminderIntervalSec?: number | null;
 }
 
 const OVERDUE_HOURS = 24;
@@ -20,15 +21,4 @@ export function isOverdue(task: Task): boolean {
 
 export function isUrgent(task: Task): boolean {
   return task.urgent === true || isOverdue(task);
-}
-
-const FRESH_HOURS = 2;
-const LATE_HOURS = 4;
-
-export function getTaskEmoji(task: Task): string {
-  if (task.status === "completed") return "✓";
-  const hours = (Date.now() - task.createdAt) / (1000 * 60 * 60);
-  if (hours < FRESH_HOURS) return "🌱";
-  if (hours < LATE_HOURS) return "⏰";
-  return "💩";
 }

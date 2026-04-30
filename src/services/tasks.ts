@@ -1,5 +1,6 @@
 import { Task } from "../shared/types";
-import { loadTasks, loadTasksRaw, saveTasks } from "./storage";
+import { cancelTaskReminder, scheduleTaskReminder } from "./taskReminders";
+import { loadTasks, saveTasks } from "./storage";
 
 const SNOOZE_MS = 5 * 60 * 1000;
 
@@ -39,6 +40,7 @@ export async function getCompletedTasks(): Promise<Task[]> {
 export async function addTask(
   instruction: string,
   urgent = false,
+  reminderIntervalSec: number | null = null,
 ): Promise<Task> {
   const json = await loadTasks();
   const tasks: Task[] = JSON.parse(json);
@@ -50,13 +52,21 @@ export async function addTask(
     createdAt: Date.now(),
     completedAt: null,
     urgent,
+    reminderIntervalSec:
+      reminderIntervalSec !== null &&
+      reminderIntervalSec !== undefined &&
+      reminderIntervalSec > 0
+        ? reminderIntervalSec
+        : null,
   };
   tasks.push(task);
   await saveTasks(JSON.stringify(tasks));
+  await scheduleTaskReminder(task);
   return task;
 }
 
 export async function completeTask(id: string): Promise<void> {
+  await cancelTaskReminder(id);
   const json = await loadTasks();
   const tasks: Task[] = JSON.parse(json);
   const idx = tasks.findIndex((t) => t.id === id);

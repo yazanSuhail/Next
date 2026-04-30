@@ -26,7 +26,18 @@ class WidgetBridgeModule(reactContext: ReactApplicationContext) :
     }
 
     @ReactMethod
-    fun updateWidget(task: String?, taskId: String, isUrgent: Boolean, emoji: String, createdAt: Double, phrase: String?) {
+    fun updateWidget(
+        task: String?,
+        taskId: String,
+        isUrgent: Boolean,
+        emoji: String,
+        createdAt: Double,
+        phrase: String?,
+        nextLabel: String,
+        emptyPrompt: String,
+        urgentLabel: String,
+        doneLabel: String,
+    ) {
         val prefs = reactApplicationContext.getSharedPreferences(PREFS_NAME, 0)
         prefs.edit()
             .putString(KEY_TASK, task ?: "")
@@ -35,6 +46,10 @@ class WidgetBridgeModule(reactContext: ReactApplicationContext) :
             .putString(KEY_EMOJI, emoji)
             .putLong(KEY_CREATED_AT, createdAt.toLong())
             .putString(KEY_PHRASE, phrase ?: "")
+            .putString(KEY_WIDGET_NEXT, nextLabel)
+            .putString(KEY_WIDGET_EMPTY, emptyPrompt)
+            .putString(KEY_WIDGET_URGENT, urgentLabel)
+            .putString(KEY_WIDGET_DONE, doneLabel)
             .apply()
         NextWidgetProvider.updateWidget(reactApplicationContext)
     }
@@ -48,5 +63,9 @@ class WidgetBridgeModule(reactContext: ReactApplicationContext) :
         const val KEY_EMOJI = "emoji"
         const val KEY_CREATED_AT = "createdAt"
         const val KEY_PHRASE = "phrase"
+        const val KEY_WIDGET_NEXT = "widgetNext"
+        const val KEY_WIDGET_EMPTY = "widgetEmpty"
+        const val KEY_WIDGET_URGENT = "widgetUrgent"
+        const val KEY_WIDGET_DONE = "widgetDone"
     }
 }
