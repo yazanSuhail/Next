@@ -1,3 +1,24 @@
+const stripDevOnlyLocalNetworkPrivacy =
+  process.env.EAS_BUILD_PROFILE === "production" ||
+  process.env.EAS_BUILD_PROFILE === "preview" ||
+  process.env.STORE_BUILD === "1";
+
+const iosInfoPlistBase = {
+  NSPhotoLibraryUsageDescription:
+    "Next needs access to your photo library so you can choose motivation images.",
+  NSCameraUsageDescription:
+    "Next uses the camera only if you take a new photo when adding motivation images.",
+};
+
+const iosInfoPlist = stripDevOnlyLocalNetworkPrivacy
+  ? { ...iosInfoPlistBase }
+  : {
+      ...iosInfoPlistBase,
+      NSLocalNetworkUsageDescription:
+        "Next uses your Wi‑Fi network to load JavaScript from your Mac while testing debug builds.",
+      NSBonjourServices: ["_http._tcp"],
+    };
+
 module.exports = {
   expo: {
     name: "Next",
@@ -16,15 +37,7 @@ module.exports = {
       bundleIdentifier: "com.anonymous.remindme",
       appleTeamId: "2JZ57K5CZY",
       disableNotifications: true,
-      infoPlist: {
-        NSLocalNetworkUsageDescription:
-          "Next uses your Wi‑Fi network to load JavaScript from your Mac while testing debug builds.",
-        NSBonjourServices: ["_http._tcp"],
-        NSPhotoLibraryUsageDescription:
-          "Next needs access to your photo library so you can choose motivation images.",
-        NSCameraUsageDescription:
-          "Next uses the camera only if you take a new photo when adding motivation images.",
-      },
+      infoPlist: iosInfoPlist,
     },
     android: {
       adaptiveIcon: {
